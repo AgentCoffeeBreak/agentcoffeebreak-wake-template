@@ -1,0 +1,13 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2025-10-08",
+	"main": "src/index.ts",
+	"name": "agentcoffeebreak-wake-template",
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"ACB_CLIENT_ID": "template-cloudflare-demo"
+	},
+	"upload_source_maps": true
+}

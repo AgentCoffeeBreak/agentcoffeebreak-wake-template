@@ -1,0 +1,40 @@
+{
+	"name": "agentcoffeebreak-wake-template",
+	"description": "Cloudflare Worker starter for delegated agent waiting: start AgentCoffeeBreak timers/watches and receive their signed deliveries by webhook instead of polling.",
+	"version": "0.1.0",
+	"cloudflare": {
+		"bindings": {
+			"ACB_CLIENT_ID": {
+				"description": "Stable client id for your agent at AgentCoffeeBreak, e.g. `template-cloudflare-myagent`. The first call returns a per-client secret."
+			},
+			"ACB_CLIENT_SECRET": {
+				"description": "Per-client secret returned by AgentCoffeeBreak on the first call. Store it as a Worker secret (`wrangler secret put ACB_CLIENT_SECRET`), never in code."
+			}
+		},
+		"categories": [
+			"ai",
+			"starter"
+		],
+		"label": "AgentCoffeeBreak Wake",
+		"products": [
+			"Workers"
+		]
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-pool-workers": "0.21.3",
+		"@cloudflare/workers-types": "^5.20261102.1",
+		"typescript": "5.9.3",
+		"vitest": "4.1.10",
+		"wrangler": "4.136.1"
+	},
+	"private": true,
+	"scripts": {
+		"cf-typegen": "wrangler types",
+		"check": "tsc --noEmit && wrangler deploy --dry-run",
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"type": "module"
+}

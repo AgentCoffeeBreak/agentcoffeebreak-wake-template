@@ -1,0 +1,4 @@
+# Per-client secret returned by AgentCoffeeBreak on the first call.
+# In production, set it as a Worker secret instead:
+#   wrangler secret put ACB_CLIENT_SECRET
+ACB_CLIENT_SECRET=
